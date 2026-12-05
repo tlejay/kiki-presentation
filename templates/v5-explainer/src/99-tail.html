@@ -1,0 +1,59 @@
+
+<!-- ================= CLOSING ================= -->
+<section class="slide viz" data-title="ปิดท้าย" data-time="1:00" data-who="Speaker">
+  <div class="bg" style="background-image:url(img/v-example-2.png)"></div>
+  {{ct:ปิดท้าย}}
+  <div class="pane" style="width:440px">
+    <div class="kick">กลับบ้านไปพร้อม 1 ประโยค</div>
+    <h1 class="m">ข้อความปิดที่<br><span class="hl">อยากให้จำ</span></h1>
+    <ul class="chk">
+      <li>สิ่งที่ทำได้พรุ่งนี้ 1</li>
+      <li>สิ่งที่ทำได้พรุ่งนี้ 2</li>
+      <li>สิ่งที่ทำได้พรุ่งนี้ 3</li>
+    </ul>
+  </div>
+  {{cb:ติดต่อ: email · เว็บไซต์ · QR}}
+  <aside class="note">ขอบคุณ · เปิด Q&amp;A · ชี้ deck.md ส่วน Q&amp;A</aside>
+</section>
+
+</div>
+<div id="notes"></div><div id="hud"></div>
+<script>
+(function () {
+  const p = new URLSearchParams(location.search);
+  const slides = [...document.querySelectorAll('.slide')];
+  if (p.has('print')) { document.body.className = ''; return; }
+  const notes = document.getElementById('notes'), hud = document.getElementById('hud');
+  if (p.has('shot')) { hud.style.display = 'none'; document.body.classList.add('shot'); } // build_pdf.py screenshots
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    slides.forEach(el => el.style.transform = document.body.classList.contains('view') ? `translate(-50%,-50%) scale(${s})` : '');
+  }
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((el, k) => el.classList.toggle('on', k === i));
+    const s = slides[i], note = s.querySelector('.note');
+    notes.innerHTML = `<h4>${String(i + 1).padStart(2, '0')} · ${s.dataset.title || ''} · ${s.dataset.time || ''}</h4>` + (note ? note.textContent.trim().replace(/\n/g, '<br>') : '');
+    hud.textContent = `${i + 1} / ${slides.length} · N = บทพูด · G = ภาพรวม`;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) show(i + 1);
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) show(i - 1);
+    else if (e.key === 'Home') show(0); else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('on');
+    else if (e.key === 'g' || e.key === 'G') { document.body.classList.toggle('view'); document.body.classList.toggle('grid'); fit(); }
+    else if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen?.();
+  });
+  slides.forEach((el, k) => el.addEventListener('click', () => {
+    if (document.body.classList.contains('grid')) { document.body.classList.remove('grid'); document.body.classList.add('view'); fit(); show(k); }
+  }));
+  addEventListener('resize', fit);
+  let tx = 0; addEventListener('touchstart', e => tx = e.touches[0].clientX);
+  addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 40) show(i + (d < 0 ? 1 : -1)); });
+  fit(); show(i);
+})();
+</script>
+</body>
+</html>

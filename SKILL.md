@@ -1,6 +1,6 @@
 ---
 name: kiki-presentation
-description: "Build a web slide deck: deployed to madebytle.com/presentation/<slug> (v1-v3), or a private cinematic stage deck inside the project (v4 Cinematic Launch, like Yellobe / Happiness). Triggers: ทำ presentation, ทำสไลด์, พรีเซน, ทำเด็คเปิดตัว, make slides, build a deck. Asks audience, template version, theme, features."
+description: "Build a web slide deck: deployed to madebytle.com/presentation/<slug> (v1-v3), or a private stage deck inside the project (v4 Cinematic Launch, like Yellobe / Happiness; v5 Explainer, cream poster with explainer illustrations, like AI Recap 2026). Triggers: ทำ presentation, ทำสไลด์, พรีเซน, ทำเด็คเปิดตัว, make slides, build a deck. Asks audience, template version, theme, features."
 ---
 
 # kiki-presentation — Web Presentation Builder
@@ -15,7 +15,7 @@ The current project provides *content*; the deck **always** lives in the MakeByT
 |---|-------|--------|
 | 1 | Slug | suggest from current dir name; Tle confirms |
 | 2 | Audience | BNI / Pitch / Handover / Conference / Teaching / Custom — drives slide selection |
-| 3 | Template version | v1 / v2 / v3 ("The Standard") / v4 ("Cinematic Launch", private HTML in the project) — drives valid themes and where the deck lives |
+| 3 | Template version | v1 / v2 / v3 ("The Standard") / v4 ("Cinematic Launch") / v5 ("Explainer") — v4/v5 are private HTML in the project — drives valid themes and where the deck lives |
 | 4 | Theme | always ask, even when defaulting ([`themes.md`](./themes.md)) |
 | 5 | Optional features | ONE `multiSelect` question, ≤4 options ([`addons.md`](./addons.md)) |
 | 6 | Title + tagline | from `CLAUDE.md` / `README.md`; confirm |
@@ -54,7 +54,8 @@ URLs: `https://madebytle.com/presentation/<slug>` and `…/<slug>/<slide-slug>` 
   - **v2 — Kevents** [`slide-templates-v2.md`](./slide-templates-v2.md): indigo→purple→pink gradient, glass, 3-tier backgrounds, signature motif, activity/divider archetypes. Kevents / community / event decks.
   - **v3 — The Standard · photo-led** [`slide-templates-v3.md`](./slide-templates-v3.md): full-bleed photo + scrim, white type, one accent per programme, real media (phones, thumbnails, cut-outs). Media / sponsorship / venue / portfolio decks. **Needs photographs** — ask where they are, read the v3 "Photos" section first. Not for teaching or text-heavy decks. Reference: `cinematic-demo`.
   - **v4 — Cinematic Launch · private stage deck** [`slide-templates-v4.md`](./slide-templates-v4.md): one generated photo series via `/kiki-gpt`, real app screens in phone/browser frames + magnified evidence crops, one highlighted message per slide, accent per speaker, speaker notes + PDF + `deck.md`. **Standalone HTML inside the client project — not madebytle.com.** Pick it for launches, client proposals, confidential or two-speaker stage talks. Reference: `138 Yellobe/docs/proposal/`, `30 Happiness MLM/mlm-thehappiness/.presentation-work/claude/`. **When v4 is chosen: skip "File layout", steps 4–7 below and follow the build order in `slide-templates-v4.md`** (copy `templates/v4-cinematic/`); themes = accents taken from the client logo; deliver = local `index.html` + PDF + `deck.md` + contact sheet, never deploy.
-- [ ] **Theme** — offer only presets valid for the version: v1 → MakeByTle · Premium Dark · Gradient AI · Editorial Minimal (or Custom; Korat City Show for Korat decks); v2 → Kevents only; v3 → The Standard only — ask instead which **accent** each programme gets (coral / amber / magenta / lilac / client palette); v4 → no preset, accents come from the client logo (one per speaker/section). Never pair a v1 theme with v2 (cover/divider silently fall back to plain content).
+  - **v5 — Explainer · private cream poster deck** [`slide-templates-v5.md`](./slide-templates-v5.md): light cream/orange theme, one flat-vector explainer illustration per slide via `/kiki-gpt` (orange capsule-robot agents, no text in images), short left pane + speaker notes, bento / press / headline-wall / lesson zones with evidence tags, `src/*.html` → `build.py`. Pick it for long talks, keynotes, teaching and recap events that explain concepts. Reference: `162 AI Recap 2026/deck/`. **When v5 is chosen: same as v4 — skip "File layout" and steps 4–7, copy `templates/v5-explainer/` and follow the build order in `slide-templates-v5.md`.** Every zone keeps the cream theme and gets its own illustrations.
+- [ ] **Theme** — offer only presets valid for the version: v1 → MakeByTle · Premium Dark · Gradient AI · Editorial Minimal (or Custom; Korat City Show for Korat decks); v2 → Kevents only; v3 → The Standard only — ask instead which **accent** each programme gets (coral / amber / magenta / lilac / client palette); v4 → no preset, accents come from the client logo (one per speaker/section); v5 → cream/orange default, accent can switch per chapter. Never pair a v1 theme with v2 (cover/divider silently fall back to plain content).
 - [ ] **Features** — one `multiSelect` question, pick the ≤4 relevant options: Teaching → สารบัญ · PDF · Mockup (pre-recommend) · Progress marker; BNI / Pitch / Conference → สารบัญ · PDF · Live messages (+1). Build exactly what is ticked. Canonical form + build notes in [`addons.md`](./addons.md).
 - [ ] **Content** the repo doesn't provide (title, sections, contact…).
 
@@ -145,6 +146,7 @@ curl -s -o /dev/null -w "%{http_code}" https://madebytle.com/presentation/<slug>
 | [`themes.md`](./themes.md) | Step 2 theme — presets per version |
 | [`slide-templates-v1.md`](./slide-templates-v1.md) · [`v2`](./slide-templates-v2.md) · [`v3`](./slide-templates-v3.md) | Step 4 — the chosen gallery (v3 also covers photo sourcing + `scripts/cutout.swift`) |
 | [`slide-templates-v4.md`](./slide-templates-v4.md) + [`templates/v4-cinematic/`](./templates/v4-cinematic/) | v4 — principles, patterns, Thai type rules, starter kit |
+| [`slide-templates-v5.md`](./slide-templates-v5.md) + [`templates/v5-explainer/`](./templates/v5-explainer/) | v5 — explainer look, `/kiki-gpt` image style block, patterns, generators, rules learned, starter kit |
 | [`addons.md`](./addons.md) | Step 2 features / Step 6 — TOC, PDF, progress markers, live messages |
 | [`illustrated-decks.md`](./illustrated-decks.md) | Step 3 — picture-led client decks (`korat-points` pattern) |
 | [`bni-structure.md`](./bni-structure.md) | audience = BNI |

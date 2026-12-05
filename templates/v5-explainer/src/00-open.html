@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deck name 2026 — tagline</title>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body class="view">
+<div class="deck">
+
+<!-- ================= OPENING =================
+     Partials are joined in file-name order by build.py: 00-open → 10-… → 99-tail.
+     One chapter per file (10-news, 20-build, …). Every slide: data-title, data-time, data-who, aside.note. -->
+
+<!-- P1 · Cover — photo (or explainer art) + left cream scrim; chrome written inline because cover is data-bare -->
+<section class="slide photo" data-bare data-title="ปก" data-time="1:00" data-who="Speaker">
+  <div class="bg" style="background-image:url(img/photo-example.png)"></div><div class="scrim l"></div>
+  <div class="ct" style="display:flex"><span class="brand"><img src="img/logo.png" alt="Brand"><span>Organiser name</span></span><span class="ch">วันที่ · สถานที่</span></div>
+  <div class="pane" style="width:640px">
+    <div class="kick">ธีมของงาน / tagline สั้น ๆ</div>
+    <h1 class="xl">Deck name<br><span class="grad">2026</span></h1>
+    <p class="lead">ประโยคเดียวว่าวันนี้จะได้อะไรกลับไป<br>บรรทัดที่สองถ้าจำเป็น</p>
+    <div class="who"><span class="pill">Speaker One</span><span class="pill">Speaker Two</span></div>
+  </div>
+  <aside class="note">บทเปิด: ทักทาย · แนะนำตัว · บอกว่าวันนี้จะเล่าอะไร
+บทพูดเต็มอยู่ที่นี่ บนสไลด์เหลือแค่หัวเรื่อง</aside>
+</section>
+
+<!-- P2 · Viz (the main pattern) — one explainer illustration, left pane 420–470px: kick + h1 with ONE .hl + one-line lead + ≤3 chips -->
+<section class="slide viz" data-title="Explainer example" data-time="1:30" data-who="Speaker">
+  <div class="bg" style="background-image:url(img/v-example.png)"></div>
+  {{ct:บทนำ}}
+  <div class="pane" style="width:420px">
+    <div class="kick">หัวข้อที่ 1 · ชื่อแนวคิด</div>
+    <h1 class="m">อธิบายแนวคิด<br>ด้วย<span class="hl">ภาพเดียว</span></h1>
+    <p class="lead s" style="margin-top:18px">ประโยคเดียวที่คนหลังห้องจำได้</p>
+    <div class="chips" style="margin-top:22px"><span class="chip o">คำสำคัญ 1</span><span class="chip">คำสำคัญ 2</span><span class="chip">คำสำคัญ 3</span></div>
+  </div>
+  {{cb}}
+  <aside class="note">รายละเอียดทั้งหมดอยู่ในบทพูด ไม่อยู่บนสไลด์
+ชี้ภาพทีละส่วน: ซ้าย → ขวา ตามลำดับที่ภาพเล่า</aside>
+</section>
