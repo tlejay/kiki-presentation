@@ -110,6 +110,7 @@ Chrome shortcodes (expanded by `build.py`): `{{ct:Chapter label}}` top bar (logo
 - Templates evolve, decks freeze — don't edit this kit while building a deck.
 
 Added after the final polish (Dec 2026, 171 slides):
+- **No "deck talking to itself" on slides (Tle: "สไลด์ slop").** Never put on a slide: disclaimers about the speaker ("มุมมองของผู้บรรยาย", "กรอบของผู้บรรยาย", "— สมมติฐาน"), structure labels ("เปิดเรื่อง", "Core Narrative", "Key message ของทั้งวัน", "Key message · กระบวนท่า N", "Checkpoint Question"), stage narration ("เริ่มจาก… แล้วค่อย…", "ถ้ากลับบ้านไปแล้ว… = คุ้มแล้ว"), or fact-check report labels ("verified", "company claim", "release: verified"). Hedges and "how I'll tell this" go in the speaker note; chrome labels name the *content* ("ปี 2026 ของผม", "Chatbot → AI Workforce"); evidence tags use the deck's short Thai vocabulary (ยืนยัน / บริษัทอ้าง / รอตรวจ). Grep the visible text for these before every QA pass.
 - **Market / ecosystem slides = name + icon.** Tle asked for "ต้องมีชื่อกับ icon" and rejected a borrowed screenshot as off-theme: rebuild the list in our tiles (P13/P14), real logos, short names that never truncate.
 - **Show combinations, not catalogues.** A connector list alone is flat; the slide that lands is the cross-app chain (P15) — "Calendar → Gmail → Notion → draft". One real case (company claim) + ideas clearly tagged "ไอเดียใช้งาน".
 - **Labels live in HTML, not in the art.** Anatomy-style illustrations get `.callout` pills; a slide of unlabeled dots was the #1 QA finding.
